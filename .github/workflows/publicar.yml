@@ -24,7 +24,7 @@ jobs:
         env:
           IG_USER_ID: ${{ secrets.IG_USER_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
-          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL || 'https://tiagomeglio0-max.github.io/klocker-publicador/media' }}
         run: python publicar.py
       - name: Guardar el estado de la cola
         run: |

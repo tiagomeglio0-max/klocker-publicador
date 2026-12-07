@@ -40,6 +40,9 @@ def env(nombre, defecto=None, obligatoria=True):
 
 
 DRY = os.environ.get("DRY_RUN") == "1"
+if not DRY and not os.environ.get("IG_TOKEN"):
+    print("Todavía no hay token de Instagram configurado: no se publica nada.")
+    sys.exit(0)
 VER = env("GRAPH_VERSION", "v23.0")
 IG = env("IG_USER_ID", obligatoria=not DRY) or "IG_USER_ID"
 TOKEN = env("IG_TOKEN", obligatoria=not DRY) or "TOKEN"
