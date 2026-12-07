@@ -1,0 +1,34 @@
+name: Publicar en Instagram
+
+on:
+  schedule:
+    - cron: "*/20 * * * *"   # cada 20 minutos revisa si hay algo que publicar
+  workflow_dispatch: {}      # botón para correrlo a mano
+
+concurrency:
+  group: publicar
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Publicar lo que venció
+        env:
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          MEDIA_BASE_URL: ${{ vars.MEDIA_BASE_URL }}
+        run: python publicar.py
+      - name: Guardar el estado de la cola
+        run: |
+          git config user.name "publicador-klocker"
+          git config user.email "publicador@users.noreply.github.com"
+          git add cola.csv
+          git diff --cached --quiet || (git commit -m "Cola actualizada" && git push)
