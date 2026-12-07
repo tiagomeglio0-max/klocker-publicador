@@ -1,7 +1,7 @@
 """Publicador automático de Instagram para Klocker Eventos.
 
 Lee la cola (cola.csv), publica lo que ya venció y lo marca como publicado.
-Usa la API oficial de Instagram (Graph API, "Instagram API with Facebook Login").
+Usa la API oficial de Instagram ("Instagram API with Instagram Login": no necesita página de Facebook).
 
 Variables de entorno (en GitHub van como Secrets):
   IG_USER_ID      ID de la cuenta profesional de Instagram
@@ -47,7 +47,9 @@ VER = env("GRAPH_VERSION", "v23.0")
 IG = env("IG_USER_ID", obligatoria=not DRY) or "IG_USER_ID"
 TOKEN = env("IG_TOKEN", obligatoria=not DRY) or "TOKEN"
 BASE = env("MEDIA_BASE_URL", obligatoria=not DRY) or "https://ejemplo/media"
-API = f"https://graph.facebook.com/{VER}"
+# graph.instagram.com = "Instagram API with Instagram Login" (no requiere página de Facebook)
+HOST = os.environ.get("GRAPH_HOST") or "graph.instagram.com"
+API = f"https://{HOST}/{VER}"
 
 
 def llamar(metodo, ruta, params):
